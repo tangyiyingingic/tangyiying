@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<!-- 移动优先：正确 viewport 设置，含刘海屏适配 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0f1c" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f6fc" />
+<meta name="description" content="唐意赢 · 吉首大学集成电路设计与集成系统 · 懂 AI 的硬件预备役 · 个人简历" />
+<title>唐意赢 · 个人简历 ｜ 懂 AI 的硬件预备役</title>
+<!-- 性能说明：全部样式内联（关键 CSS 零请求）；系统字体栈零请求；无任何外链 JS/CSS/字体 -->
+<style>
+  /* ================= 主题变量（深色 / 浅色） ================= */
+  :root, html[data-theme="dark"]{
+    --bg:#0a0f1c; --bg2:#0d1424;
+    --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
+    --border:rgba(255,255,255,.10);
+    --text:#e6edf7; --muted:#94a3b8;
+    --primary:#38bdf8; --accent:#a78bfa;
+    --grad-from:#7dd3fc; --grad-to:#c4b5fd;
+    --chip-bg:rgba(56,189,248,.10);
+    --shadow:0 10px 30px rgba(2,6,23,.45);
+    --nav-h:100px;      /* 移动端导航两行 */
+    --blur:10px;        /* 移动端降低模糊半径，节省 GPU */
+  }
+  html[data-theme="light"]{
+    --bg:#f2f6fc; --bg2:#e9f0fa;
+    --card:rgba(255,255,255,.78); --card2:#ffffff;
+    --border:rgba(15,23,42,.10);
+    --text:#0f172a; --muted:#5b6b81;
+    --primary:#0284c7; --accent:#7c3aed;
+    --grad-from:#0369a1; --grad-to:#6d28d9;
+    --chip-bg:rgba(2,132,199,.08);
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+  /* ================= 基础（移动端基准） ================= */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);
+    background-attachment:fixed;
+    color:var(--text); line-height:1.65; font-size:15px; min-height:100vh;
+    padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(56,189,248,.3)}
+  :focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:6px}
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-thumb{background:rgba(148,163,184,.3);border-radius:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  .ic{width:1.15em;height:1.15em;flex-shrink:0}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 16px}
+  section{scroll-margin-top:calc(var(--nav-h) + 12px);margin-bottom:44px}
+  /* 性能优化：视口外区块跳过渲染 */
+  #projects,#skills,#edu,#contact{content-visibility:auto;contain-intrinsic-size:auto 560px}
+  .skip-link{position:absolute;left:-999px;top:0;background:var(--primary);color:#06121f;padding:8px 14px;border-radius:8px;z-index:200}
+  .skip-link:focus{left:12px;top:12px}
+
+  /* ================= 背景装饰（移动端减负：小模糊、少动画） ================= */
+  .bg-decor{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .orb{position:absolute;border-radius:50%;filter:blur(56px);opacity:.5;will-change:transform}
+  html[data-theme="light"] .orb{opacity:.28}
+  .orb1{width:340px;height:340px;left:-14%;top:-8%;background:radial-gradient(circle,rgba(56,189,248,.55),transparent 70%);animation:drift1 22s ease-in-out infinite}
+  .orb2{width:380px;height:380px;right:-18%;top:16%;background:radial-gradient(circle,rgba(167,139,250,.5),transparent 70%);animation:drift2 26s ease-in-out infinite}
+  .orb3{display:none} /* 移动端隐藏第三个光斑，降低合成开销 */
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,44px) scale(1.08)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-54px,64px) scale(.95)}}
+  .noise{position:absolute;inset:0;opacity:.045;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/></filter><rect width="160" height="160" filter="url(%23n)" opacity="0.4"/></svg>')}
+
+  /* ================= 顶部导航（移动端：两行布局，触控友好） ================= */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;
+    backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));
+    background:color-mix(in srgb,var(--bg) 74%,transparent);
+    border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top,0px)}
+  .nav-inner{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap;margin-right:auto;font-size:15px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--primary);box-shadow:0 0 10px var(--primary)}
+  .nav-actions{display:flex;gap:8px}
+  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px; /* ≥40px 触控目标 */
+    border-radius:11px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;transition:all .18s}
+  .icon-btn:hover{border-color:color-mix(in srgb,var(--primary) 50%,transparent);color:var(--primary)}
+  .nav-links{order:3;width:100%;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{color:var(--muted);text-decoration:none;white-space:nowrap;font-size:13.5px;
+    display:flex;align-items:center;min-height:38px;padding:0 11px;border-radius:9px;transition:all .18s}
+  .nav-links a:hover,.nav-links a.active{color:var(--primary);background:var(--chip-bg)}
+
+  /* ================= 通用组件（触控优先尺寸） ================= */
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;
+    backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));box-shadow:var(--shadow);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .card.pad{padding:18px}
+  .card.hoverable:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--primary) 45%,transparent);
+    box-shadow:0 14px 34px rgba(2,6,23,.35),0 0 24px color-mix(in srgb,var(--primary) 14%,transparent)}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:13px;
+    background:var(--chip-bg);border:1px solid color-mix(in srgb,var(--primary) 28%,transparent);transition:all .2s}
+  .badge:hover{border-color:color-mix(in srgb,var(--primary) 60%,transparent)}
+  .mini{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;background:rgba(148,163,184,.14);color:var(--muted)}
+  .grad-text{background:linear-gradient(90deg,var(--grad-from),var(--grad-to));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px; /* 触控友好 */
+    padding:10px 20px;border-radius:12px;font-size:14.5px;cursor:pointer;font-weight:600;
+    border:1px solid transparent;text-decoration:none;transition:all .2s}
+  .btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#07101f}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{border-color:color-mix(in srgb,var(--primary) 40%,transparent);color:var(--text);background:transparent}
+  .btn-ghost:active{transform:scale(.97)}
+  @media(hover:hover){
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px color-mix(in srgb,var(--primary) 40%,transparent)}
+    .btn-ghost:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+  }
+
+  .sec-head{margin-bottom:20px}
+  .overline{font-size:11.5px;letter-spacing:.22em;color:var(--primary);text-transform:uppercase;font-weight:700}
+  .sec-head h2{font-size:22px;margin-top:4px;display:flex;align-items:center;gap:10px}
+  .sec-head h2 .ic{color:var(--primary)}
+  .sec-head p{color:var(--muted);font-size:13.5px;margin-top:2px}
+
+  /* ================= Hero（移动端：纵向居中） ================= */
+  #hero{padding-top:18px}
+  .hero{display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center;padding:26px 18px}
+  .avatar{width:100px;height:100px;border-radius:50%;overflow:hidden;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#06121f;
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 35%,transparent),0 0 30px color-mix(in srgb,var(--accent) 40%,transparent)}
+  /* 首屏头像：eager + 高优先级，防 LCP 恶化；等比防抖动 */
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-info{display:flex;flex-direction:column;align-items:center}
+  .hero-role{font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+  .hero-name{font-size:31px;font-weight:800;line-height:1.2;margin:4px 0 2px}
+  .hero-title{color:var(--muted);font-size:14px}
+  .pos-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;
+    background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 18%,transparent),color-mix(in srgb,var(--accent) 18%,transparent));
+    border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);color:var(--grad-from)}
+  .hero-summary{margin-top:12px;color:var(--muted);font-size:14px}
+  .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+  .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px;width:100%}
+  .hero-actions .btn{flex:1 1 150px;max-width:230px}
+
+  /* ================= 亮点成果（移动端两列网格） ================= */
+  .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .stats-grid .stat:last-child{grid-column:1 / -1}
+  .stat{padding:16px;display:flex;flex-direction:column;gap:5px}
+  .stat .ic{color:var(--accent)}
+  .stat .v{font-size:23px;font-weight:800}
+  .stat .l{font-size:12px;color:var(--muted);line-height:1.5}
+
+  /* ================= Tabs（触控目标 ≥40px） ================= */
+  .tabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex-shrink:0;padding:9px 18px;min-height:40px;border-radius:999px;border:1px solid var(--border);
+    background:transparent;color:var(--muted);cursor:pointer;font-size:14px;transition:all .2s;font-family:inherit}
+  .tab:hover{color:var(--text);border-color:color-mix(in srgb,var(--primary) 45%,transparent)}
+  .tab[aria-selected="true"]{color:#fff;background:linear-gradient(135deg,var(--primary),var(--accent));
+    border-color:transparent;box-shadow:0 4px 16px color-mix(in srgb,var(--primary) 35%,transparent);font-weight:600}
+  .tabpanel[hidden]{display:none}
+
+  /* ================= 经历时间线 ================= */
+  .entry{position:relative;padding:0 0 24px 20px;border-left:1px solid var(--border)}
+  .entry:last-child{padding-bottom:2px}
+  .entry::before{content:"";position:absolute;left:-5px;top:7px;width:10px;height:10px;border-radius:50%;
+    background:var(--primary);box-shadow:0 0 12px var(--primary)}
+  .entry-head{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .entry-head h3{font-size:16.5px}
+  .period{align-self:flex-start;font-size:12px;color:var(--muted);background:rgba(148,163,184,.12);padding:3px 10px;border-radius:999px}
+  .points{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .points li{display:flex;gap:9px;font-size:14px;color:var(--text)}
+  .points .ic{color:var(--primary);margin-top:4px}
+
+  /* ================= 项目卡片 ================= */
+  .proj-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  .proj{padding:18px;display:flex;flex-direction:column;gap:10px}
+  .proj-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .proj-head h3{font-size:16px}
+  .tagchip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;
+    background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--grad-to);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+  .stack{display:flex;flex-wrap:wrap;gap:6px}
+  .proj p{font-size:14px;color:var(--muted)}
+  .result{display:flex;gap:8px;font-size:14px;padding-top:10px;border-top:1px dashed var(--border)}
+  .result .ic{color:var(--primary);margin-top:3px}
+  .proj .btn{align-self:flex-start}
+
+  /* ================= 技能矩阵 ================= */
+  .skill-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  .skill-group{padding:18px}
+  .sg-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:700}
+  .sg-head .ic{color:var(--primary)}
+  .srow{margin-bottom:12px}
+  .srow:last-child{margin-bottom:2px}
+  .srow-top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}
+  .srow-top .pct{color:var(--muted);font-size:12px}
+  .bar{height:7px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden}
+  .bar-fill{height:100%;border-radius:inherit;width:0;
+    background:linear-gradient(90deg,var(--primary),var(--accent));
+    transition:width .8s cubic-bezier(.22,1,.36,1)}
+  .in .bar-fill{width:var(--w)}
+
+  /* ================= 教育与证书 / 证书图片 ================= */
+  .two-col{display:grid;grid-template-columns:1fr;gap:14px}
+  .edu-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .edu-top .ic{width:38px;height:38px;padding:8px;border-radius:12px;background:var(--chip-bg);color:var(--primary);flex-shrink:0}
+  .edu-top h3{font-size:16.5px}
+  .edu-meta{color:var(--muted);font-size:13px}
+  .edu-block{margin-top:10px;font-size:14px}
+  .edu-block b{color:var(--text)}
+  .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .cert-card{padding:12px;display:flex;flex-direction:column;gap:9px}
+  .cert-card.wide{grid-column:1 / -1;flex-direction:row;align-items:center;gap:14px}
+  /* 证书图片：懒加载 + 异步解码 + 固定宽高比防 CLS */
+  .cert-img{width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:rgba(148,163,184,.1);flex-shrink:0}
+  .cert-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .cert-card.wide .cert-img{width:130px}
+  .cert-name{font-size:13.5px;font-weight:700;line-height:1.4}
+  .cert-unlock{font-size:11.5px;color:var(--grad-to);line-height:1.45}
+
+  /* ================= 联系方式 ================= */
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .contact-card{display:flex;align-items:center;gap:13px;padding:16px}
+  .cicon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .cicon .ic{width:20px;height:20px}
+  .c-cyan{background:color-mix(in srgb,var(--primary) 16%,transparent);color:var(--primary)}
+  .c-purple{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+  .contact-card .k{font-size:12px;color:var(--muted)}
+  .contact-card .v{font-size:14.5px;font-weight:600;word-break:break-all}
+  .copy-btn{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;min-height:38px;padding:0 13px;border-radius:9px;
+    border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .18s;font-family:inherit}
+  .copy-btn:hover{color:var(--primary);border-color:var(--primary)}
+
+  /* ================= 页脚 / 返回顶部 / Toast ================= */
+  footer{text-align:center;font-size:12.5px;color:var(--muted);padding:26px 16px calc(34px + env(safe-area-inset-bottom,0px));
+    border-top:1px solid var(--border);margin-top:16px}
+  .back-top{position:fixed;right:16px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:46px;height:46px; /* 触控友好 */
+    border-radius:14px;border:1px solid var(--border);background:var(--card2);color:var(--primary);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(8px);
+    transition:all .2s;z-index:90;backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+  .back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  #toast{position:fixed;left:50%;bottom:calc(32px + env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);z-index:120;
+    opacity:0;pointer-events:none;padding:10px 18px;border-radius:10px;font-size:13.5px;max-width:86vw;text-align:center;
+    background:var(--card2);border:1px solid var(--border);color:var(--text);box-shadow:var(--shadow);transition:all .22s;backdrop-filter:blur(10px)}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ================= 入场动效 ================= */
+  html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .22s ease,transform .22s ease}
+  html.js .reveal.in{opacity:1;transform:none}
+
+  /* ================= 桌面端增强（min-width 渐进升级） ================= */
+  @media (min-width:760px){
+    :root{--nav-h:76px;--blur:14px}
+    body{font-size:15.5px}
+    .wrap{padding:0 20px}
+    section{margin-bottom:60px}
+    .card.pad{padding:22px}
+    .nav-inner{flex-wrap:nowrap;padding:12px 20px}
+    .nav-links{order:0;width:auto;flex:1;justify-content:center;overflow:visible;gap:10px}
+    .nav-links a{padding:6px 4px;border-radius:0}
+    .hero{flex-direction:row;text-align:left;padding:34px;gap:28px}
+    .avatar{width:112px;height:112px;font-size:44px}
+    .hero-info{align-items:flex-start}
+    .badges,.hero-actions{justify-content:flex-start}
+    .hero-actions .btn{flex:0 0 auto}
+    .hero-name{font-size:40px}
+    .hero-summary{font-size:14.5px;max-width:640px}
+    .stats-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+    .stats-grid .stat:last-child{grid-column:auto}
+    .proj-grid{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+    .skill-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+    .two-col{grid-template-columns:1.1fr .9fr}
+    .cert-grid{grid-template-columns:repeat(4,1fr)}
+    .cert-card.wide{grid-column:auto;flex-direction:column;align-items:stretch}
+    .cert-card.wide .cert-img{width:100%}
+    .contact-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .entry-head{flex-direction:row;align-items:baseline;gap:10px}
+    .sec-head h2{font-size:26px}
+    .orb3{display:block;width:420px;height:420px;left:35%;bottom:-15%;
+      background:radial-gradient(circle,rgba(34,211,238,.4),transparent 70%);animation:drift3 30s ease-in-out infinite}
+    .orb{filter:blur(90px);opacity:.55}
+    @keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,-90px) scale(1.12)}}
+  }
+
+  /* ================= 无障碍：减少动态 ================= */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    html.js .reveal{opacity:1;transform:none}
+  }
+
+  /* ================= 打印样式（浅色纸张 + 强制加载懒图片） ================= */
+  .print-only{display:none}
+  @media print{
+    @page{margin:12mm}
+    html,body{background:#fff!important;color:#111!important;padding-top:0}
+    .bg-decor,.nav,.back-top,#toast,.no-print{display:none!important}
+    .print-only{display:block;margin-bottom:16px;border-bottom:2px solid #333;padding-bottom:10px}
+    .print-only h1{font-size:22px}
+    .print-only p{font-size:12px;color:#444;margin-top:4px}
+    .card{background:#fff!important;border:1px solid #d5dbe5!important;box-shadow:none!important;break-inside:avoid;backdrop-filter:none}
+    .reveal{opacity:1!important;transform:none!important}
+    .bar-fill{width:var(--w)!important}
+    section{margin-bottom:18px;break-inside:avoid}
+    .grad-text{color:#1e3a8a!important;-webkit-text-fill-color:#1e3a8a}
+    a{color:inherit;text-decoration:none}
+    .btn{display:none}
+  }
+</style>
+<script>
+  // 首帧前应用主题，避免闪烁；标记 js 可用以启用入场动效
+  (function(){
+    var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    document.documentElement.dataset.theme = t;
+    document.documentElement.classList.add("js");
+  })();
+</script>
+</head>
+<body>
+
+<!-- 背景装饰层 -->
+<div class="bg-decor" aria-hidden="true">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <div class="noise"></div>
+</div>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- ================= 固定导航栏（移动端两行 / 桌面端单行） ================= -->
+<header class="nav">
+  <div class="nav-inner">
+    <span class="brand"><span class="dot"></span>唐意赢</span>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色模式" title="切换深浅色模式">
+        <svg id="iconMoon" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg id="iconSun" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="打印简历" title="打印 / 导出 PDF" onclick="window.print()">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/></svg>
+      </button>
+    </div>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#hero">概览</a>
+      <a href="#stats">亮点</a>
+      <a href="#experience">经历</a>
+      <a href="#projects">项目</a>
+      <a href="#skills">技能</a>
+      <a href="#edu">教育证书</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 打印专用页眉（仅打印时显示） -->
+<div class="wrap print-only">
+  <h1>唐意赢 ｜ 吉首大学 · 集成电路设计与集成系统</h1>
+  <p>微信：tangyiying128 ｜ 求职意向：集成电路 / AI 应用 / 云计算方向</p>
+</div>
+
+<main id="main">
+  <!-- 各模块内容由 resume 数据通过原生 JS 渲染（脚本置于 body 末尾，等效 defer，不阻塞首屏） -->
+  <section id="hero" class="wrap" aria-label="个人概览"></section>
+  <section id="stats" class="wrap" aria-label="亮点成果"></section>
+  <section id="experience" class="wrap" aria-label="经历"></section>
+  <section id="projects" class="wrap" aria-label="项目"></section>
+  <section id="skills" class="wrap" aria-label="技能矩阵"></section>
+  <section id="edu" class="wrap" aria-label="教育与证书"></section>
+  <section id="contact" class="wrap" aria-label="联系方式"></section>
+</main>
+
+<footer class="wrap">
+  <span id="footText"></span>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="返回顶部">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript><div style="text-align:center;padding:40px;color:#94a3b8">本页面需要启用 JavaScript 才能查看简历内容。</div></noscript>
+
+<script>
+/* ============================================================
+   一、简历数据（缺失字段留空 → 对应内容自动隐藏）
+   ============================================================ */
+const resume = {
+  updated: "2026-08-20",
+  basics: {
+    name: "唐意赢", en: "Tang Yiying",
+    title: "吉首大学 · 集成电路设计与集成系统（本科在读）",
+    positioning: "懂 AI 的硬件预备役",
+    summary: "准大一新生，以集成电路为根基、AI 与云计算为杠杆。高中阶段零报班自学考取 4 张行业认证，习惯用「目标拆解 → 执行 → 复盘」的闭环，把想法变成现实。",
+    avatar: "images/avatar.jpg",   // 个人头像（首屏，eager 加载）
+    // 防爬虫：微信号分段存储，运行时拼接
+    wechatParts: ["tang", "yiying", "128"],
+    phone: "",   // 缺失 → 自动隐藏
+    email: "",   // 缺失 → 自动隐藏
+    github: ""   // 缺失 → 自动隐藏
+  },
+  intent: "求职意向：集成电路设计 / AI 应用 / 云计算方向的实习、竞赛与科创实践机会",
+  keywords: ["集成电路设计","Prompt Engineering","LLM 应用","阿里云 ECS/OSS","C 语言","Python","Notion / Obsidian","自驱学习"],
+  stats: [
+    { icon:"award",  value:"4 张",   label:"行业认证 · 零报班自学考取" },
+    { icon:"zap",    value:"50%",    label:"宣传策划效率提升（3 天 → 1.5 天）" },
+    { icon:"folder", value:"300+",   label:"个人知识库结构化条目" },
+    { icon:"spark",  value:"85%+",   label:"AI 辅助预习自测正确率（首轮 40%）" },
+    { icon:"cpu",    value:"10+ 期", label:"主题黑板报 · 多期校级评比前列" }
+  ],
+  experience: [
+    {
+      category: "校园经历",
+      org: "班级宣传委员 ｜ 高中阶段",
+      period: "2023.09 – 2026.06",
+      points: [
+        "主导班级视觉宣传体系从 0 到 1 搭建，全流程负责黑板报选题、版面设计与绘制执行，累计产出主题黑板报 10+ 期，多期获校级评比前列",
+        "独立承担班级活动海报与宣传物料设计，累计交付 20+ 份，覆盖运动会、艺术节、主题班会等核心场景",
+        "引入 AI 工具辅助文案初稿生成与配色方案筛选，将单期策划周期由 3 天压缩至 1.5 天，效率提升约 50%",
+        "与老师、学生小组高效协同，实现 0 延期、0 事故交付，沉淀跨角色沟通与项目管理意识"
+      ]
+    }
+  ],
+  projects: [
+    {
+      name: "个人知识库系统", tag: "知识管理",
+      stack: ["Notion", "Obsidian", "双链笔记"],
+      desc: "针对自学内容分散、检索低效的问题，从 0 搭建「第二大脑」：设计收集 → 整理 → 内化 → 输出四层知识架构，建立双链笔记与标签体系。",
+      result: "沉淀 300+ 条结构化知识条目，考证资料 10 秒精准检索；模板已在同学间小范围推广",
+      link: ""
+    },
+    {
+      name: "AI 辅助学习效率流", tag: "AI 应用",
+      stack: ["Prompt Engineering", "CoT", "LLM"],
+      desc: "将 Prompt 能力转化为可复用学习流水线：设计课程预习 → 概念拆解 → 自测出题 → 错题复盘四段式工作流，覆盖高等数学、C 语言等先修科目。",
+      result: "完成 2 门大学先修课程系统预习，自测正确率由 40% 提升至 85%+，沉淀 10+ 个可复用 Prompt",
+      link: ""
+    },
+    {
+      name: "云端个人站点", tag: "云计算",
+      stack: ["阿里云 ECS", "OSS", "安全组"],
+      desc: "将云计算认证知识落地为真实生产操作：独立完成 ECS 实例选购、安全组配置、远程连接与 Web 环境部署，并使用 OSS 托管静态资源。",
+      result: "上线个人云端环境 1 套并稳定运行，打通「认证知识 → 生产实操」完整链路",
+      link: ""
+    }
+  ],
+  skills: [
+    { group: "AI 与云计算", icon: "cloud",
+      items: [ {name:"Prompt Engineering", level:90}, {name:"LLM 应用", level:85}, {name:"阿里云 ECS / OSS", level:75} ] },
+    { group: "硬件与核心", icon: "cpu",
+      items: [ {name:"数字 / 模拟电路基础", level:70}, {name:"C 语言", level:75}, {name:"Python", level:80} ] },
+    { group: "效率与工具", icon: "layers",
+      items: [ {name:"Notion / Obsidian", level:85}, {name:"AI 协作工作流", level:90} ] }
+  ],
+  education: {
+    school: "吉首大学", major: "集成电路设计与集成系统", degree: "本科在读",
+    period: "2026.09 – 2030.06（预计）",
+    courses: "数字逻辑电路、模拟电子技术、半导体器件物理、Verilog HDL、信号与系统",
+    note: "高中阶段零报班自学考取 4 张行业认证，形成「硬件底层 + AI 应用 + 云计算」三位一体的复合知识结构。"
+  },
+  // 证书：本地图片懒加载（如需更高压缩率，可将其转换为 .webp 并替换路径）
+  certificates: [
+    { img: "images/1.png", name: "阿里云云计算认证（Alibaba Cloud）", unlock: "已解锁：云端架构基础能力" },
+    { img: "images/2.png", name: "AI 编程能力认证",                   unlock: "已解锁：AI 辅助编程与开发能力" },
+    { img: "images/3.png", name: "AI + 创新能力认证",                 unlock: "已解锁：AI 跨场景创新应用能力" },
+    { img: "images/4.png", name: "人工智能训练师认证",                 unlock: "已解锁：数据处理与模型训练基础能力" }
+  ]
+};
+
+/* ============================================================
+   二、工具函数
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+
+// DOM 创建助手
+function el(tag, attrs = {}, ...children) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat(Infinity)) {
+    if (c === null || c === undefined || c === false) continue;
+    n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return n;
+}
+
+// 内联 SVG 图标（Lucide 风格，stroke-width 1.5，零外链）
+const ICONS = {
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8 9.6a16 16 0 0 0 6.4 6.4l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/>',
+  chat:'<path d="M21 11.5c0 4.7-4 8.5-9 8.5-1 0-2-.1-2.9-.4L4 21l1.4-3.7A8 8 0 0 1 3 11.5C3 6.8 7 3 12 3s9 3.8 9 8.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>',
+  github:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7"/><path d="M18 10.5a9 9 0 0 1-9 5.2"/>',
+  cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2M20 9h2m-2 6h2"/>',
+  spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/>',
+  award:'<circle cx="12" cy="9" r="5"/><path d="m9 13.5-2 7.5 5-2.5 5 2.5-2-7.5"/>',
+  cloud:'<path d="M17.5 19a4.5 4.5 0 0 0 .4-9A6 6 0 0 0 6.2 9.5 4 4 0 0 0 7 19z"/>',
+  layers:'<path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+  cap:'<path d="m2 9 10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/>',
+  work:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  check:'<path d="m5 13 4 4L19 7"/>',
+  zap:'<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+  link:'<path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/>'
+};
+function icon(name, cls = "ic") {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("fill", "none");
+  s.setAttribute("stroke", "currentColor"); s.setAttribute("stroke-width", "1.5");
+  s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round");
+  s.setAttribute("aria-hidden", "true"); if (cls) s.setAttribute("class", cls);
+  s.innerHTML = ICONS[name] || "";
+  return s;
+}
+
+// Toast 提示
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+// 复制到剪贴板（含 file:// 降级方案）
+function copyText(text, label) {
+  const done = () => toast(label + " 已复制到剪贴板");
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
+    document.body.append(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (e) { toast("复制失败，请手动复制"); }
+    ta.remove();
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else fallback();
+}
+
+// 通用 Tabs（ARIA 语义 + 键盘左右切换）
+function buildTabs(items, idPrefix, renderPanel) {
+  const tablist = el("div", { class: "tabs", role: "tablist", "aria-label": idPrefix });
+  const wrap = el("div");
+  const tabs = [];
+  const select = (i, focus) => {
+    tabs.forEach((t, j) => {
+      const on = i === j;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      wrap.children[j].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  };
+  items.forEach((it, i) => {
+    const b = el("button", {
+      class: "tab", role: "tab", type: "button", id: `${idPrefix}-t${i}`,
+      "aria-selected": "false", "aria-controls": `${idPrefix}-p${i}`, tabindex: "-1",
+      onclick: () => select(i)
+    }, it.label);
+    tabs.push(b); tablist.append(b);
+  });
+  tablist.addEventListener("keydown", e => {
+    const cur = tabs.findIndex(t => t.getAttribute("aria-selected") === "true");
+    let next = null;
+    if (e.key === "ArrowRight") next = (cur + 1) % tabs.length;
+    else if (e.key === "ArrowLeft") next = (cur - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = tabs.length - 1;
+    if (next !== null) { e.preventDefault(); select(next, true); }
+  });
+  items.forEach((it, i) => {
+    const p = el("div", { class: "tabpanel", role: "tabpanel", id: `${idPrefix}-p${i}`, "aria-labelledby": `${idPrefix}-t${i}`, hidden: true });
+    renderPanel(it, p, i);
+    wrap.append(p);
+  });
+  select(0);
+  return el("div", {}, tablist, wrap);
+}
+
+// 模块标题
+function sectionHead(ic, overline, title, desc) {
+  return el("div", { class: "sec-head reveal" },
+    el("div", { class: "overline" }, overline),
+    el("h2", {}, icon(ic), title),
+    desc ? el("p", {}, desc) : null
+  );
+}
+
+/* ============================================================
+   三、各模块渲染
+   ============================================================ */
+
+// Hero 首屏（头像 eager 高优先级，加载失败自动降级为文字占位）
+function renderHero() {
+  const b = resume.basics, host = $("#hero");
+  const avatarBox = el("div", { class: "avatar", "aria-hidden": "true" });
+  if (b.avatar) {
+    const img = el("img", {
+      src: b.avatar, alt: b.name + " 的个人头像",
+      width: 112, height: 112, decoding: "async", fetchpriority: "high",
+      onerror: () => { img.remove(); avatarBox.textContent = b.name.charAt(0); }
+    });
+    avatarBox.append(img);
+  } else avatarBox.textContent = b.name.charAt(0);
+
+  const actions = el("div", { class: "hero-actions" });
+  if (b.wechatParts) {
+    actions.append(el("button", { class: "btn btn-primary no-print", type: "button",
+      onclick: () => copyText(b.wechatParts.join(""), "微信号") }, icon("copy"), "复制微信号"));
+  }
+  actions.append(el("button", { class: "btn btn-ghost no-print", type: "button", onclick: () => window.print() }, icon("zap"), "打印 / 导出 PDF"));
+  actions.append(el("a", { class: "btn btn-ghost", href: "#contact" }, "联系方式"));
+
+  host.append(el("div", { class: "card hero reveal" },
+    avatarBox,
+    el("div", { class: "hero-info" },
+      el("div", { class: "hero-role" }, "PERSONAL RESUME · " + b.en),
+      el("h1", { class: "hero-name grad-text" }, b.name),
+      el("div", { class: "hero-title" }, b.title),
+      el("span", { class: "pos-chip" }, icon("cpu"), b.positioning),
+      el("p", { class: "hero-summary" }, b.summary),
+      el("div", { class: "badges" }, resume.keywords.map(k => el("span", { class: "badge" }, k))),
+      actions
+    )
+  ));
+}
+
+// 亮点成果
+function renderStats() {
+  const host = $("#stats");
+  host.append(sectionHead("zap", "HIGHLIGHTS", "亮点成果", "可量化的关键成绩，30 秒速览"));
+  host.append(el("div", { class: "stats-grid" },
+    resume.stats.map(s => el("div", { class: "card pad hoverable stat reveal" },
+      icon(s.icon), el("div", { class: "v grad-text" }, s.value), el("div", { class: "l" }, s.label)
+    ))
+  ));
+}
+
+// 经历（Tabs 按类别分组）
+function renderExperience() {
+  const host = $("#experience");
+  if (!resume.experience.length) { host.remove(); return; }
+  host.append(sectionHead("work", "EXPERIENCE", "经历", "工作 / 实习 / 校园，按类别分标签展示"));
+  const groups = {};
+  resume.experience.forEach(e => (groups[e.category] ??= []).push(e));
+  const items = Object.keys(groups).map(c => ({ label: c, entries: groups[c] }));
+  host.append(buildTabs(items, "exp", (item, panel) => {
+    item.entries.forEach(en => {
+      panel.append(el("div", { class: "card pad reveal", style: "margin-bottom:16px" },
+        el("div", { class: "entry" },
+          el("div", { class: "entry-head" },
+            el("h3", {}, en.org), el("span", { class: "period" }, en.period)),
+          el("ul", { class: "points" }, en.points.map(p => el("li", {}, icon("check"), p)))
+        )
+      ));
+    });
+  }));
+}
+
+// 项目（Tabs 分类筛选）
+function renderProjects() {
+  const host = $("#projects");
+  if (!resume.projects.length) { host.remove(); return; }
+  host.append(sectionHead("folder", "PROJECTS", "项目经历", "自学实践沉淀的微型项目"));
+  const cats = ["全部", ...new Set(resume.projects.map(p => p.tag))];
+  host.append(buildTabs(cats.map(c => ({ label: c, cat: c })), "proj", (item, panel) => {
+    const grid = el("div", { class: "proj-grid" });
+    resume.projects
+      .filter(p => item.cat === "全部" || p.tag === item.cat)
+      .forEach(p => {
+        const card = el("div", { class: "card pad hoverable proj reveal" },
+          el("div", { class: "proj-head" }, el("h3", {}, p.name), el("span", { class: "tagchip" }, p.tag)),
+          el("div", { class: "stack" }, p.stack.map(s => el("span", { class: "mini" }, s))),
+          el("p", {}, p.desc),
+          el("div", { class: "result" }, icon("zap"), el("span", {}, p.result))
+        );
+        if (p.link) {
+          card.append(el("a", { class: "btn btn-ghost", href: p.link, target: "_blank", rel: "noopener" }, icon("link"), "查看演示"));
+        }
+        grid.append(card);
+      });
+    panel.append(grid);
+  }));
+}
+
+// 技能矩阵（进度条）
+function renderSkills() {
+  const host = $("#skills");
+  if (!resume.skills.length) { host.remove(); return; }
+  host.append(sectionHead("layers", "SKILLS", "技能矩阵", "领域 / 语言 / 工具，按掌握度呈现"));
+  host.append(el("div", { class: "skill-grid" },
+    resume.skills.map(g => el("div", { class: "card pad skill-group reveal" },
+      el("div", { class: "sg-head" }, icon(g.icon), g.group),
+      g.items.map(it => el("div", { class: "srow" },
+        el("div", { class: "srow-top" }, el("span", {}, it.name), el("span", { class: "pct" }, it.level + "%")),
+        el("div", { class: "bar" }, el("div", { class: "bar-fill", style: `--w:${it.level}%` }))
+      ))
+    ))
+  ));
+}
+
+// 教育与证书（证书图片懒加载，缺失自动隐藏图片）
+function renderEdu() {
+  const host = $("#edu");
+  if (!resume.education && !resume.certificates.length) { host.remove(); return; }
+  host.append(sectionHead("cap", "EDUCATION & CERTIFICATES", "教育与证书", "学业背景与「技能解锁」现场"));
+  const grid = el("div", { class: "two-col" });
+  const e = resume.education;
+  if (e) {
+    grid.append(el("div", { class: "card pad hoverable reveal" },
+      el("div", { class: "edu-top" }, icon("cap"),
+        el("div", {}, el("h3", {}, e.school),
+          el("div", { class: "edu-meta" }, `${e.major} · ${e.degree} ｜ ${e.period}`))),
+      el("p", { class: "edu-block" }, el("b", {}, "拟修核心课程："), e.courses),
+      el("p", { class: "edu-block" }, el("b", {}, "学习主线："), e.note)
+    ));
+  }
+  if (resume.certificates.length) {
+    const certGrid = el("div", { class: "cert-grid" });
+    resume.certificates.forEach((c, i) => {
+      const card = el("div", { class: "card pad hoverable cert-card reveal" + (i === resume.certificates.length - 1 && resume.certificates.length % 2 === 1 ? " wide" : "") });
+      if (c.img) {
+        // 性能：视口外懒加载 + 异步解码 + 固定 4:3 比例防布局抖动（CLS）
+        const box = el("div", { class: "cert-img" });
+        const img = el("img", {
+          src: c.img, alt: c.name + " 证书照片",
+          width: 400, height: 300,
+          loading: "lazy", decoding: "async",
+          onerror: () => box.remove()   // 图片缺失时自动隐藏，不影响文字信息
+        });
+        box.append(img); card.append(box);
+      }
+      card.append(
+        el("div", {},
+          el("div", { class: "cert-name" }, c.name),
+          el("div", { class: "cert-unlock" }, c.unlock))
+      );
+      certGrid.append(card);
+    });
+    grid.append(el("div", { class: "card pad hoverable reveal" },
+      el("div", { class: "sg-head" }, icon("award"), "荣誉与认证 · 技能解锁"),
+      certGrid
+    ));
+  }
+  host.append(grid);
+}
+
+// 联系方式（缺失字段自动隐藏）
+function renderContact() {
+  const host = $("#contact"), b = resume.basics;
+  const cards = [];
+  const mk = (ic, color, k, v, copyVal) => {
+    const c = el("div", { class: "card pad hoverable contact-card reveal" },
+      el("div", { class: `cicon ${color}` }, icon(ic)),
+      el("div", {}, el("div", { class: "k" }, k), el("div", { class: "v" }, v)));
+    if (copyVal) c.append(el("button", { class: "copy-btn no-print", type: "button",
+      onclick: () => copyText(copyVal, k) }, icon("copy"), "复制"));
+    return c;
+  };
+  if (b.wechatParts) cards.push(mk("chat", "c-cyan", "微信", b.wechatParts.join(""), b.wechatParts.join("")));
+  if (b.email) cards.push(mk("mail", "c-cyan", "邮箱", b.email, b.email));
+  if (b.phone) cards.push(mk("phone", "c-purple", "电话", b.phone, b.phone));
+  if (b.github) cards.push(mk("github", "c-purple", "GitHub", b.github, b.github));
+  if (resume.intent) {
+    cards.push(el("div", { class: "card pad hoverable contact-card reveal" },
+      el("div", { class: "cicon c-purple" }, icon("target")),
+      el("div", {}, el("div", { class: "k" }, "求职意向"), el("div", { class: "v" }, resume.intent.replace("求职意向：", "")))));
+  }
+  if (!cards.length) { host.remove(); return; }
+  host.append(sectionHead("target", "CONTACT", "联系方式", "欢迎交流与合作"));
+  host.append(el("div", { class: "contact-grid" }, cards));
+}
+
+/* ============================================================
+   四、全局交互
+   ============================================================ */
+
+// 主题切换
+$("#themeBtn").addEventListener("click", () => {
+  const root = document.documentElement;
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  localStorage.setItem("theme", next);
+  $("#iconMoon").hidden = next === "light";
+  $("#iconSun").hidden = next === "dark";
+});
+(function syncThemeIcon() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  $("#iconMoon").hidden = !dark;
+  $("#iconSun").hidden = dark;
+})();
+
+// 返回顶部（移动端 46px 触控目标）
+const backTop = $("#backTop");
+addEventListener("scroll", () => backTop.classList.toggle("show", scrollY > 600), { passive: true });
+backTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+// 打印前强制加载懒加载图片，确保证书图完整出现在 PDF 中
+addEventListener("beforeprint", () => {
+  document.querySelectorAll('img[loading="lazy"]').forEach(i => i.loading = "eager");
+});
+
+// 页脚
+$("#footText").textContent = `© ${new Date().getFullYear()} 唐意赢 · 最近更新 ${resume.updated} · 单文件构建，零外部依赖`;
+
+/* ============================================================
+   五、启动渲染 + 入场动效 / 导航高亮
+   ============================================================ */
+renderHero(); renderStats(); renderExperience(); renderProjects();
+renderSkills(); renderEdu(); renderContact();
+
+// 入场淡入 + 技能进度条填充（尊重 prefers-reduced-motion）
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const io = new IntersectionObserver(entries => {
+  entries.forEach((en, i) => {
+    if (en.isIntersecting) {
+      if (!reduced) en.target.style.transitionDelay = (i % 6) * 45 + "ms";
+      en.target.classList.add("in");
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal, .skill-group").forEach(n => io.observe(n));
+
+// 导航当前区块高亮
+const links = document.querySelectorAll(".nav-links a");
+const secIO = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+    }
+  });
+}, { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("main section").forEach(s => secIO.observe(s));
+</script>
+</body>
+</html>
+<!-- 1. 背景音乐模块 (请确保 music/bgm.mp3 文件存在) -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="music/bgm.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 2. 右下角音乐控制按钮 (保持原有功能) -->
+<div id="musicBtn" style="
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 9999;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s;
+">
+    <!-- 简单的播放图标 -->
+    <div id="playIcon" style="width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 14px solid #fff; margin-left: 4px;"></div>
+    <!-- 暂停图标 (默认隐藏) -->
+    <div id="pauseIcon" style="display: none; width: 14px; height: 16px; border-left: 4px solid #fff; border-right: 4px solid #fff;"></div>
+</div>
+
+<!-- 3. 核心特效代码 -->
+<style>
+    /* 星星的基础样式 */
+    .click-star {
+        position: absolute;
+        pointer-events: none; /* 让鼠标点击穿透，不影响正常浏览 */
+        z-index: 9998;
+        /* 使用 clip-path 绘制完美的五角星 */
+        clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        animation: star-explode 1s ease-out forwards;
+    }
+
+    /* 爆炸动画关键帧 */
+    @keyframes star-explode {
+        0% {
+            transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+            opacity: 1;
+        }
+        100% {
+            /* 这里的变量 --x 和 --y 由 JS 动态生成，实现随机方向 */
+            transform: translate(var(--x), var(--y)) scale(0) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+
+<script>
+    // --- 音乐控制逻辑 ---
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    let isPlaying = false;
+
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation(); // 防止点按钮时也触发星星特效
+        if (isPlaying) {
+            audio.pause();
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
+        } else {
+            audio.play();
+            playIcon.style.display = 'none';
+            pauseIcon.style.display = 'block';
+        }
+        isPlaying = !isPlaying;
+    });
+
+    // --- 点击五角星特效逻辑 ---
+    document.addEventListener('click', function(e) {
+        // 如果点击的是音乐按钮，不触发星星
+        if (e.target.closest('#musicBtn')) return;
+
+        createStars(e.clientX, e.clientY);
+    });
+
+    function createStars(x, y) {
+        const starCount = 8; // 每次点击产生的星星数量
+        const colors = ['#FFD700', '#FFFFFF', '#87CEEB', '#FFA500']; // 金色、白色、天蓝、橙色
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('click-star');
+            
+            // 随机大小 (10px - 25px)
+            const size = Math.random() * 15 + 10;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            
+            // 随机颜色
+            star.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            // 设置初始位置
+            star.style.left = `${x}px`;
+            star.style.top = `${y}px`;
+
+            // 计算随机的飞散方向 (X轴和Y轴的偏移量)
+            // 这里的逻辑是让星星向四周随机炸开
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = Math.random() * 100 + 50; // 爆炸半径
+            const tx = Math.cos(angle) * velocity + 'px';
+            const ty = Math.sin(angle) * velocity + 50 + 'px'; // +50 是为了模拟重力下落感
+
+            // 将目标位置传给 CSS 变量
+            star.style.setProperty('--x', tx);
+            star.style.setProperty('--y', ty);
+
+            document.body.appendChild(star);
+
+            // 动画结束后移除元素，防止页面卡顿
+            setTimeout(() => {
+                star.remove();
+            }, 1000);
+        }
+    }
+</script>     
